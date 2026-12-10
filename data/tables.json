@@ -1,0 +1,344 @@
+{
+  "colors": [
+    {
+      "id": "r",
+      "name": {
+        "de": "Rot",
+        "en": "Red"
+      }
+    },
+    {
+      "id": "g",
+      "name": {
+        "de": "Grün",
+        "en": "Green"
+      }
+    },
+    {
+      "id": "b",
+      "name": {
+        "de": "Blau",
+        "en": "Blue"
+      }
+    },
+    {
+      "id": "rgb",
+      "name": {
+        "de": "RGB Weiß",
+        "en": "RGB White"
+      }
+    },
+    {
+      "id": "w",
+      "name": {
+        "de": "Weiß (zusatz LED)",
+        "en": "White (separate LED)"
+      }
+    },
+    {
+      "id": "rgbw",
+      "name": {
+        "de": "RGB Weiß + Weiß",
+        "en": "RGB White + White"
+      }
+    }
+  ],
+  "brightness": [
+    {
+      "label": "100%",
+      "factor": 1
+    },
+    {
+      "label": "50%",
+      "factor": 0.6
+    }
+  ],
+  "fuses": [
+    {
+      "rating": 2,
+      "color": {
+        "de": "Grau",
+        "en": "gray"
+      },
+      "voltageDropMv": 171
+    },
+    {
+      "rating": 3,
+      "color": {
+        "de": "Violett",
+        "en": "violet"
+      },
+      "voltageDropMv": 152
+    },
+    {
+      "rating": 4,
+      "color": {
+        "de": "Rosa",
+        "en": "pink"
+      },
+      "voltageDropMv": 121
+    },
+    {
+      "rating": 5,
+      "color": {
+        "de": "Hellbraun",
+        "en": "tan"
+      },
+      "voltageDropMv": 129
+    },
+    {
+      "rating": 7.5,
+      "color": {
+        "de": "Braun",
+        "en": "brown"
+      },
+      "voltageDropMv": 135
+    },
+    {
+      "rating": 10,
+      "color": {
+        "de": "Rot",
+        "en": "red"
+      },
+      "voltageDropMv": 108
+    },
+    {
+      "rating": 15,
+      "color": {
+        "de": "Blau",
+        "en": "blue"
+      },
+      "voltageDropMv": 98
+    },
+    {
+      "rating": 20,
+      "color": {
+        "de": "Gelb",
+        "en": "yellow"
+      },
+      "voltageDropMv": 96
+    },
+    {
+      "rating": 25,
+      "color": {
+        "de": "Transparent",
+        "en": "clear"
+      },
+      "voltageDropMv": 86
+    },
+    {
+      "rating": 30,
+      "color": {
+        "de": "Grün",
+        "en": "green"
+      },
+      "voltageDropMv": 87
+    }
+  ],
+  "layings": [
+    {
+      "name": {
+        "de": "Auf Oberfläche",
+        "en": "On surface"
+      }
+    },
+    {
+      "name": {
+        "de": "Im Elektrorohr",
+        "en": "Inside electrical conduit"
+      }
+    },
+    {
+      "name": {
+        "de": "In wärmegedämten Wänden",
+        "en": "Within thermally isolated wall"
+      }
+    }
+  ],
+  "wires": {
+    "eu": [
+      {
+        "mm2": 0.25,
+        "awg": 23,
+        "maxCurrent": [4.5, 2.8, 2]
+      },
+      {
+        "mm2": 0.34,
+        "awg": 22,
+        "maxCurrent": [6, 4, 3]
+      },
+      {
+        "mm2": 0.5,
+        "awg": 20,
+        "maxCurrent": [7.5, 6, 5]
+      },
+      {
+        "mm2": 0.75,
+        "awg": 18,
+        "maxCurrent": [12, 9, 7]
+      },
+      {
+        "mm2": 1,
+        "awg": 17,
+        "maxCurrent": [15, 11, 9]
+      },
+      {
+        "mm2": 1.5,
+        "awg": 15,
+        "maxCurrent": [19.5, 16.5, 15.5]
+      },
+      {
+        "mm2": 2.5,
+        "awg": 13,
+        "maxCurrent": [27, 23, 18.5]
+      },
+      {
+        "mm2": 4,
+        "awg": 11,
+        "maxCurrent": [36, 30, 25]
+      },
+      {
+        "mm2": 6,
+        "awg": 9,
+        "maxCurrent": [46, 38, 32]
+      }
+    ],
+    "us": [
+      {
+        "mm2": 0.205,
+        "awg": 24,
+        "maxCurrent": [3.7, 2.3, 1.6]
+      },
+      {
+        "mm2": 0.324,
+        "awg": 22,
+        "maxCurrent": [5.7, 3.8, 2.9]
+      },
+      {
+        "mm2": 0.519,
+        "awg": 20,
+        "maxCurrent": [7.8, 6.2, 5.2]
+      },
+      {
+        "mm2": 0.823,
+        "awg": 18,
+        "maxCurrent": [13.2, 9.9, 7.7]
+      },
+      {
+        "mm2": 1.31,
+        "awg": 16,
+        "maxCurrent": [17.8, 14.4, 12.1]
+      },
+      {
+        "mm2": 2.08,
+        "awg": 14,
+        "maxCurrent": [22.7, 19.2, 15.9]
+      },
+      {
+        "mm2": 3.31,
+        "awg": 12,
+        "maxCurrent": [31.1, 26.2, 21.5]
+      },
+      {
+        "mm2": 5.26,
+        "awg": 10,
+        "maxCurrent": [39.7, 33, 27.6]
+      },
+      {
+        "mm2": 8.34,
+        "awg": 8,
+        "maxCurrent": [52.3, 43, 36.4]
+      }
+    ]
+  },
+  "temperatures": [
+    {
+      "celsius": 10,
+      "factor": 1.22
+    },
+    {
+      "celsius": 15,
+      "factor": 1.17
+    },
+    {
+      "celsius": 20,
+      "factor": 1.12
+    },
+    {
+      "celsius": 25,
+      "factor": 1.06
+    },
+    {
+      "celsius": 30,
+      "factor": 1
+    },
+    {
+      "celsius": 35,
+      "factor": 0.94
+    },
+    {
+      "celsius": 40,
+      "factor": 0.87
+    },
+    {
+      "celsius": 45,
+      "factor": 0.79
+    },
+    {
+      "celsius": 50,
+      "factor": 0.71
+    },
+    {
+      "celsius": 55,
+      "factor": 0.61
+    },
+    {
+      "celsius": 60,
+      "factor": 0.5
+    }
+  ],
+  "voltageDrops": [
+    {
+      "volts": 0.3,
+      "name": {
+        "de": "300 mV",
+        "en": "300 mV"
+      }
+    },
+    {
+      "volts": 0.4,
+      "name": {
+        "de": "400 mV (empfohlen bei 5V)",
+        "en": "400 mV (recommended @ 5V)"
+      }
+    },
+    {
+      "volts": 0.5,
+      "name": {
+        "de": "500 mV",
+        "en": "500 mV"
+      }
+    },
+    {
+      "volts": 0.7,
+      "name": {
+        "de": "700 mV",
+        "en": "700 mV"
+      }
+    },
+    {
+      "volts": 0.9,
+      "name": {
+        "de": "900 mV (empfohlen bei 12V)",
+        "en": "900 mV (recommended @ 12V)"
+      }
+    },
+    {
+      "volts": 1.8,
+      "name": {
+        "de": "1.8 V (empfohlen bei 24V)",
+        "en": "1.8 V (recommended @ 24V)"
+      }
+    }
+  ]
+}

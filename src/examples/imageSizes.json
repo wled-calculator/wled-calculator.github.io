@@ -1,0 +1,58 @@
+{
+  "example1_1": {
+    "width": 1200,
+    "height": 287
+  },
+  "example1_3": {
+    "width": 1200,
+    "height": 455
+  },
+  "example1_4": {
+    "width": 1200,
+    "height": 335
+  },
+  "example2_1": {
+    "width": 1200,
+    "height": 617
+  },
+  "example2_4": {
+    "width": 1200,
+    "height": 570
+  },
+  "example3_1": {
+    "width": 1200,
+    "height": 629
+  },
+  "example3_4": {
+    "width": 1200,
+    "height": 715
+  },
+  "example3_7": {
+    "width": 1200,
+    "height": 437
+  },
+  "example3_9": {
+    "width": 1200,
+    "height": 899
+  },
+  "example4_1": {
+    "width": 1200,
+    "height": 572
+  },
+  "example4_4": {
+    "width": 1200,
+    "height": 231
+  },
+  "example4_5": {
+    "width": 1200,
+    "height": 374
+  },
+  "example4_6": {
+    "width": 1200,
+    "height": 375
+  },
+  "example4_8": {
+    "width": 1200,
+    "height": 460
+  }
+}

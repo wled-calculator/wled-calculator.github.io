@@ -1,0 +1,398 @@
+// Calculator-specific styles (shared tokens come from src/shared/styles/shared.scss)
+.wled-pick {
+  cursor: pointer;
+  border-color: var(--bs-border-color);
+  color: inherit;
+  background: var(--bs-body-bg);
+  &:hover {
+    border-color: var(--bs-secondary-color);
+  }
+  &[aria-pressed='true'] {
+    border-color: var(--bs-primary);
+    box-shadow: inset 0 0 0 1px var(--bs-primary);
+  }
+}
+.min-w-0 {
+  min-width: 0;
+}
+.wled-filter-label {
+  min-width: 4.5rem;
+}
+.wled-thumb-box {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 60 / 14;
+  padding: 0.25rem 0.5rem;
+  background: var(--bs-tertiary-bg);
+  border-bottom: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-card-inner-border-radius) var(--bs-card-inner-border-radius) 0 0;
+  overflow: hidden;
+  .wled-strip-thumb {
+    width: 100%;
+    height: 100%;
+  }
+}
+.wled-strip-scale {
+  display: block;
+  width: 100%;
+  max-width: 40rem;
+  height: auto;
+  color: var(--bs-secondary-color);
+}
+.wled-swatch {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--bs-border-color);
+}
+.wled-note {
+  border-left: 3px solid var(--bs-primary);
+  padding-left: 0.6rem;
+}
+.wled-notes summary {
+  cursor: pointer;
+}
+.wled-advanced summary {
+  cursor: pointer;
+  color: var(--bs-link-color);
+}
+.wled-pill-muted {
+  opacity: 0.75;
+}
+.wled-results {
+  border: 1px solid var(--bs-border-color);
+  border-radius: 0.5rem;
+  padding: 1rem;
+  background: var(--bs-body-bg);
+}
+.wled-results-empty {
+  border-style: dashed;
+}
+.wled-tile {
+  background: var(--bs-tertiary-bg);
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+}
+.wled-dl {
+  display: grid;
+  grid-template-columns: minmax(8rem, 40%) 1fr;
+  gap: 0.4rem 0.75rem;
+  margin: 0;
+  dt {
+    font-weight: 400;
+    color: var(--bs-secondary-color);
+  }
+  dd {
+    margin: 0;
+  }
+}
+.wled-dl-tight {
+  grid-template-columns: minmax(6.5rem, 38%) 1fr;
+  gap: 0.25rem 0.5rem;
+}
+.wled-fuse {
+  flex: none;
+}
+.wled-hints {
+  border-top: 1px dashed var(--bs-border-color);
+  padding-top: 0.6rem;
+}
+@media (min-width: 992px) {
+  .wled-sticky {
+    position: sticky;
+    top: 1rem;
+  }
+}
+
+// system sketch (theme-aware)
+.wled-diagram svg {
+  font-family: inherit;
+  max-height: 420px;
+}
+.wled-d-psu {
+  fill: #3f6fb5;
+  stroke: #2b4f86;
+}
+.wled-d-psu-text {
+  fill: #fff;
+  font-size: 15px;
+  font-weight: 600;
+}
+.wled-d-gnd {
+  stroke: var(--bs-body-color);
+  stroke-width: 2.5;
+  fill: none;
+}
+.wled-d-pos {
+  stroke: #c0392b;
+  stroke-width: 2.5;
+  fill: none;
+}
+.wled-d-badline {
+  stroke-dasharray: 6 4;
+}
+.wled-d-dim {
+  stroke: var(--bs-secondary-color);
+  stroke-width: 1;
+}
+.wled-d-arrow {
+  fill: var(--bs-secondary-color);
+}
+.wled-d-small {
+  fill: var(--bs-body-color);
+  font-size: 14px;
+}
+.wled-d-label {
+  fill: var(--bs-body-color);
+  font-size: 15px;
+  font-weight: 600;
+}
+.wled-d-bad {
+  fill: var(--bs-danger-text-emphasis);
+}
+.wled-d-strip {
+  fill: var(--bs-tertiary-bg);
+  stroke: var(--bs-body-color);
+  stroke-width: 1.5;
+}
+.wled-d-chip {
+  fill: #f5f5f5;
+  stroke: #90a4ae;
+  stroke-width: 1;
+}
+/* bus bars in the distribution, junctions and fuse blades */
+.wled-d-bus {
+  stroke-width: 4;
+}
+.wled-d-node-pos {
+  fill: #c0392b;
+}
+.wled-d-node-gnd {
+  fill: var(--bs-body-color);
+}
+.wled-d-blade {
+  fill: #b0bec5;
+  stroke: #607d8b;
+  stroke-width: 0.6;
+}
+.wled-d-pad-data {
+  fill: #b0bec5;
+  stroke: #78909c;
+  stroke-width: 0.6;
+}
+/* solder pads where a wire pair is soldered to the strip */
+.wled-d-pad {
+  fill: #d4a537;
+  stroke: #8d6e1f;
+  stroke-width: 0.8;
+}
+.wled-d-dist {
+  fill: var(--bs-secondary-bg);
+  stroke: var(--bs-secondary-color);
+}
+
+// result bar on phones and tablets (CAL-02)
+.wled-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1020;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.55rem 1rem calc(0.55rem + env(safe-area-inset-bottom));
+  border: 0;
+  border-top: 1px solid var(--bs-border-color);
+  background: var(--bs-body-bg);
+  color: var(--bs-body-color);
+  box-shadow: 0 -4px 12px rgb(0 0 0 / 0.08);
+  text-align: left;
+  font-size: 0.95rem;
+  .wled-bar-go {
+    color: var(--bs-link-color);
+    font-weight: 600;
+  }
+}
+@media (max-width: 991.98px) {
+  // controls scrolled into view must not end up under the fixed result bar
+  html:has(.wled-has-bar) {
+    scroll-padding-bottom: 5.5rem;
+  }
+  .wled-has-bar {
+    padding-bottom: 5rem !important;
+  }
+}
+
+@media print {
+  .wled-header,
+  .wled-footer,
+  .wled-bar,
+  .wled-notes,
+  nav,
+  .wled-step,
+  .wled-hints {
+    display: none !important;
+  }
+  .wled-results {
+    border: 0;
+    padding: 0;
+  }
+  .col-lg-5,
+  .col-lg-7 {
+    width: 100% !important;
+  }
+}
+// on phones the sketch keeps a readable size and scrolls sideways if needed
+.wled-diagram {
+  min-width: 0;
+  max-width: 100%;
+}
+.wled-diagram-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+  /* min-width of the sketch is set inline: 440 px at the base width, more for wide sketches */
+}
+// examples: readable line length, pictures not wider than the text
+.wled-examples {
+  max-width: 920px;
+}
+.wled-example-img {
+  max-height: 520px;
+  width: auto;
+}
+
+/* compact view (CAL-33): dense labels, one surface, explanations behind "i" */
+.wled-c-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--bs-secondary-color);
+  margin-bottom: 0.35rem;
+}
+.wled-c-group {
+  border-top: 1px solid var(--bs-border-color-translucent);
+  margin-top: 0.75rem;
+  padding-top: 0.6rem;
+}
+.wled-c-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--bs-secondary-color);
+  margin-bottom: 0.15rem;
+}
+.wled-info {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.1rem;
+  height: 1.1rem;
+  padding: 0;
+  border: 1px solid var(--bs-secondary-color);
+  border-radius: 50%;
+  background: none;
+  color: var(--bs-secondary-color);
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 0.15rem;
+  &[aria-expanded='true'] {
+    background: var(--bs-secondary-color);
+    color: var(--bs-body-bg);
+  }
+}
+.wled-c-status {
+  border-radius: var(--bs-border-radius);
+  padding: 0.35rem 0.6rem;
+  margin-bottom: 0.6rem;
+}
+.wled-c-tile {
+  padding: 0.35rem 0.55rem;
+}
+.wled-c-inj {
+  th,
+  td {
+    font-size: 0.875rem;
+  }
+  .wled-c-inj-len {
+    min-width: 6.5rem;
+    max-width: 7.5rem;
+  }
+  .wled-c-inj-drop {
+    min-width: 9rem;
+  }
+}
+.wled-c-sketch summary {
+  cursor: pointer;
+}
+
+/* LED type picker with drawings (compact view) */
+.wled-tp {
+  position: relative;
+}
+.wled-tp-trigger {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: start;
+  min-height: 2rem;
+}
+.wled-tp-thumb {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  width: 3.5rem;
+}
+.wled-tp-option .wled-tp-thumb {
+  width: 5.5rem;
+}
+.wled-tp-svg {
+  width: 100%;
+  height: auto;
+  max-height: 2.2rem;
+}
+.wled-tp-panel {
+  position: absolute;
+  z-index: 1050;
+  top: calc(100% + 2px);
+  left: 0;
+  width: max(100%, 22rem);
+  max-width: calc(100vw - 2rem);
+  padding: 0.4rem;
+  background: var(--bs-body-bg);
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius);
+  box-shadow: var(--bs-box-shadow);
+}
+.wled-tp-list {
+  max-height: 22rem;
+  overflow-y: auto;
+  margin-top: 0.4rem;
+}
+.wled-tp-group {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--bs-secondary-color);
+  padding: 0.3rem 0.4rem 0.1rem;
+}
+.wled-tp-option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.4rem;
+  border-radius: var(--bs-border-radius-sm);
+  cursor: pointer;
+  &.active {
+    background: var(--bs-secondary-bg);
+  }
+  &[aria-selected='true'] {
+    box-shadow: inset 3px 0 0 var(--bs-primary);
+  }
+}
+.wled-tp-text {
+  line-height: 1.25;
+}

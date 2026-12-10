@@ -1,0 +1,1260 @@
+{
+  "$schema": "../schemas/leds.schema.json",
+  "leds": [
+    {
+      "id": "ws2812b-5v",
+      "legacyIndex": 0,
+      "legacyName": "[1] WS2812B (5V)",
+      "name": "WS2812B",
+      "voltage": 5,
+      "channels": "rgb",
+      "form": "strip",
+      "clockLine": false,
+      "group": 1,
+      "description": {
+        "de": "Standard-Streifen, eine LED pro Pixel",
+        "en": "Standard strip, one LED per pixel"
+      },
+      "powerPer150": {
+        "r": 10.7,
+        "g": 10.7,
+        "b": 10.7,
+        "rgb": 30.8,
+        "w": 0,
+        "rgbw": 30.8,
+        "off": 0.83
+      },
+      "densities": [
+        {
+          "ledsPerM": 30,
+          "injMaxCurrent": 4
+        },
+        {
+          "ledsPerM": 60,
+          "injMaxCurrent": 4.5
+        },
+        {
+          "ledsPerM": 72,
+          "injMaxCurrent": 4.5
+        },
+        {
+          "ledsPerM": 96,
+          "injMaxCurrent": 5
+        },
+        {
+          "ledsPerM": 144,
+          "injMaxCurrent": 6
+        }
+      ],
+      "injMaxCurrent": null,
+      "look": {
+        "pcb": "white",
+        "widthMm": 10,
+        "pins": ["GND", "DIN", "+5V"],
+        "led": "5050-4",
+        "ic": false,
+        "segment": 1
+      }
+    },
+    {
+      "id": "ws2812b-eco-5v",
+      "legacyIndex": 1,
+      "legacyName": "[2] WS2812B ECO (5V)",
+      "name": "WS2812B ECO",
+      "voltage": 5,
+      "channels": "rgb",
+      "form": "strip",
+      "clockLine": false,
+      "group": 1,
+      "description": {
+        "de": "Sparversion des WS2812B",
+        "en": "Budget version of the WS2812B"
+      },
+      "powerPer150": {
+        "r": 10.3,
+        "g": 10.3,
+        "b": 10.3,
+        "rgb": 29.5,
+        "w": 0,
+        "rgbw": 29.5,
+        "off": 0.83
+      },
+      "densities": [
+        {
+          "ledsPerM": 30,
+          "injMaxCurrent": 4
+        },
+        {
+          "ledsPerM": 60,
+          "injMaxCurrent": 4.5
+        },
+        {
+          "ledsPerM": 72,
+          "injMaxCurrent": 4.5
+        },
+        {
+          "ledsPerM": 96,
+          "injMaxCurrent": 5
+        },
+        {
+          "ledsPerM": 144,
+          "injMaxCurrent": 6
+        }
+      ],
+      "injMaxCurrent": null,
+      "look": {
+        "pcb": "white",
+        "widthMm": 10,
+        "pins": ["GND", "DIN", "+5V"],
+        "led": "5050-4",
+        "ic": false,
+        "segment": 1
+      }
+    },
+    {
+      "id": "ws2813-5v",
+      "legacyIndex": 2,
+      "legacyName": "[3] WS2813 (5V)",
+      "name": "WS2813",
+      "voltage": 5,
+      "channels": "rgb",
+      "form": "strip",
+      "clockLine": false,
+      "group": 1,
+      "description": {
+        "de": "mit Reserve-Datenleitung",
+        "en": "with backup data line"
+      },
+      "powerPer150": {
+        "r": 11.2,
+        "g": 10.9,
+        "b": 11,
+        "rgb": 31.7,
+        "w": 0,
+        "rgbw": 31.7,
+        "off": 0.64
+      },
+      "densities": [
+        {
+          "ledsPerM": 30,
+          "injMaxCurrent": 4
+        },
+        {
+          "ledsPerM": 60,
+          "injMaxCurrent": 4.5
+        },
+        {
+          "ledsPerM": 72,
+          "injMaxCurrent": 4.5
+        },
+        {
+          "ledsPerM": 96,
+          "injMaxCurrent": 5
+        },
+        {
+          "ledsPerM": 144,
+          "injMaxCurrent": 6
+        }
+      ],
+      "injMaxCurrent": null,
+      "look": {
+        "pcb": "white",
+        "widthMm": 10,
+        "pins": ["GND", "BI", "DI", "+5V"],
+        "led": "5050-6",
+        "ic": false,
+        "segment": 1
+      }
+    },
+    {
+      "id": "sk6812-rgbw-5v",
+      "legacyIndex": 3,
+      "legacyName": "[4] SK6812 RGBW (5V)",
+      "name": "SK6812 RGBW",
+      "voltage": 5,
+      "channels": "rgbw",
+      "form": "strip",
+      "clockLine": false,
+      "group": 1,
+      "description": {
+        "de": "RGB plus weiße LED",
+        "en": "RGB plus white LED"
+      },
+      "powerPer150": {
+        "r": 8.5,
+        "g": 8.5,
+        "b": 8.5,
+        "rgb": 22.9,
+        "w": 15.7,
+        "rgbw": 36.5,
+        "off": 0.72
+      },
+      "densities": [
+        {
+          "ledsPerM": 30,
+          "injMaxCurrent": 4
+        },
+        {
+          "ledsPerM": 60,
+          "injMaxCurrent": 4.5
+        },
+        {
+          "ledsPerM": 72,
+          "injMaxCurrent": 4.5
+        },
+        {
+          "ledsPerM": 96,
+          "injMaxCurrent": 5
+        },
+        {
+          "ledsPerM": 144,
+          "injMaxCurrent": 6
+        }
+      ],
+      "injMaxCurrent": null,
+      "look": {
+        "pcb": "white",
+        "widthMm": 10,
+        "pins": ["GND", "DIN", "+5V"],
+        "led": "5050-4",
+        "ic": false,
+        "segment": 1
+      }
+    },
+    {
+      "id": "ws2812-mini-5v",
+      "legacyIndex": 4,
+      "legacyName": "[5] WS2812 RGB mini (5V, 0,35mmx0,35mm chip, 3 mm width)",
+      "name": "WS2812 RGB mini",
+      "voltage": 5,
+      "channels": "rgb",
+      "form": "strip",
+      "clockLine": false,
+      "group": 1,
+      "description": {
+        "de": "sehr kleiner Chip, nur 3 mm breiter Streifen",
+        "en": "very small chip, strip only 3 mm wide"
+      },
+      "powerPer150": {
+        "r": 10.7,
+        "g": 10.7,
+        "b": 10.7,
+        "rgb": 30.5,
+        "w": 0,
+        "rgbw": 30.5,
+        "off": 0.48
+      },
+      "densities": [
+        {
+          "ledsPerM": 30,
+          "injMaxCurrent": 3
+        },
+        {
+          "ledsPerM": 60,
+          "injMaxCurrent": 3
+        }
+      ],
+      "injMaxCurrent": null,
+      "look": {
+        "pcb": "white",
+        "widthMm": 4,
+        "pins": ["GND", "DI", "+5V"],
+        "led": "3535",
+        "ic": false,
+        "segment": 1
+      }
+    },
+    {
+      "id": "apa102-5v",
+      "legacyIndex": 5,
+      "legacyName": "[6] APA102 (5V)",
+      "name": "APA102",
+      "voltage": 5,
+      "channels": "rgb",
+      "form": "strip",
+      "clockLine": true,
+      "group": 1,
+      "description": {
+        "de": "mit Taktleitung",
+        "en": "with clock line"
+      },
+      "powerPer150": {
+        "r": 17.1,
+        "g": 16.7,
+        "b": 16.6,
+        "rgb": 46.6,
+        "w": 0,
+        "rgbw": 46.6,
+        "off": 0.85
+      },
+      "densities": [
+        {
+          "ledsPerM": 30,
+          "injMaxCurrent": 4
+        },
+        {
+          "ledsPerM": 60,
+          "injMaxCurrent": 4.5
+        },
+        {
+          "ledsPerM": 144,
+          "injMaxCurrent": 6
+        }
+      ],
+      "injMaxCurrent": null,
+      "look": {
+        "pcb": "white",
+        "widthMm": 10,
+        "pins": ["GND", "DI", "CI", "+5V"],
+        "led": "5050-6",
+        "ic": false,
+        "segment": 1
+      }
+    },
+    {
+      "id": "ws2815-12v",
+      "legacyIndex": 6,
+      "legacyName": "[7] WS2815 (12V)",
+      "name": "WS2815",
+      "voltage": 12,
+      "channels": "rgb",
+      "form": "strip",
+      "clockLine": false,
+      "group": 1,
+      "description": {
+        "de": "mit Reserve-Datenleitung",
+        "en": "with backup data line"
+      },
+      "powerPer150": {
+        "r": 23.6,
+        "g": 23.6,
+        "b": 23.6,
+        "rgb": 23.6,
+        "w": 0,
+        "rgbw": 23.6,
+        "off": 3.5
+      },
+      "densities": [
+        {
+          "ledsPerM": 30,
+          "injMaxCurrent": 4
+        },
+        {
+          "ledsPerM": 60,
+          "injMaxCurrent": 4.5
+        },
+        {
+          "ledsPerM": 72,
+          "injMaxCurrent": 4.5
+        },
+        {
+          "ledsPerM": 96,
+          "injMaxCurrent": 5
+        },
+        {
+          "ledsPerM": 144,
+          "injMaxCurrent": 6
+        }
+      ],
+      "injMaxCurrent": null,
+      "look": {
+        "pcb": "white",
+        "widthMm": 10,
+        "pins": ["GND", "BI", "DI", "+12V"],
+        "led": "5050-6",
+        "ic": false,
+        "segment": 1
+      }
+    },
+    {
+      "id": "ws2815-eco-12v",
+      "legacyIndex": 7,
+      "legacyName": "[8] WS2815ECO (12V)",
+      "name": "WS2815 ECO",
+      "voltage": 12,
+      "channels": "rgb",
+      "form": "strip",
+      "clockLine": false,
+      "group": 1,
+      "description": {
+        "de": "Sparversion des WS2815",
+        "en": "Budget version of the WS2815"
+      },
+      "powerPer150": {
+        "r": 21.4,
+        "g": 21.4,
+        "b": 21.4,
+        "rgb": 21.4,
+        "w": 0,
+        "rgbw": 21.4,
+        "off": 3.5
+      },
+      "densities": [
+        {
+          "ledsPerM": 30,
+          "injMaxCurrent": 4
+        },
+        {
+          "ledsPerM": 60,
+          "injMaxCurrent": 4.5
+        },
+        {
+          "ledsPerM": 72,
+          "injMaxCurrent": 4.5
+        },
+        {
+          "ledsPerM": 96,
+          "injMaxCurrent": 5
+        },
+        {
+          "ledsPerM": 144,
+          "injMaxCurrent": 6
+        }
+      ],
+      "injMaxCurrent": null,
+      "look": {
+        "pcb": "white",
+        "widthMm": 10,
+        "pins": ["GND", "BI", "DI", "+12V"],
+        "led": "5050-6",
+        "ic": false,
+        "segment": 1
+      }
+    },
+    {
+      "id": "ws2811-12v",
+      "legacyIndex": 8,
+      "legacyName": "[9] WS2811 (12V)",
+      "name": "WS2811",
+      "voltage": 12,
+      "channels": "rgb",
+      "form": "strip",
+      "clockLine": false,
+      "group": null,
+      "description": {
+        "de": "ein Steuerchip für mehrere LEDs",
+        "en": "one control chip for several LEDs"
+      },
+      "powerPer150": {
+        "r": 8.6,
+        "g": 8.6,
+        "b": 8.6,
+        "rgb": 24.4,
+        "w": 0,
+        "rgbw": 24.4,
+        "off": 0.55
+      },
+      "densities": [
+        {
+          "ledsPerM": 30,
+          "injMaxCurrent": 4
+        },
+        {
+          "ledsPerM": 60,
+          "injMaxCurrent": 4.5
+        },
+        {
+          "ledsPerM": 72,
+          "injMaxCurrent": 4.5
+        },
+        {
+          "ledsPerM": 96,
+          "injMaxCurrent": 5
+        },
+        {
+          "ledsPerM": 144,
+          "injMaxCurrent": 6
+        }
+      ],
+      "injMaxCurrent": null,
+      "look": {
+        "pcb": "white",
+        "widthMm": 10,
+        "pins": ["+12V", "DI", "GND"],
+        "led": "5050-6",
+        "ic": true,
+        "segment": 3
+      }
+    },
+    {
+      "id": "sk6812-rgbw-12v",
+      "legacyIndex": 9,
+      "legacyName": "[10] SK6812 RGBW (12V, per 3 addressable)",
+      "name": "SK6812 RGBW",
+      "voltage": 12,
+      "channels": "rgbw",
+      "form": "strip",
+      "clockLine": false,
+      "group": 3,
+      "description": {
+        "de": "je 3 LEDs gemeinsam adressierbar",
+        "en": "addressable in groups of 3"
+      },
+      "powerPer150": {
+        "r": 6,
+        "g": 5.82,
+        "b": 5.82,
+        "rgb": 16.2,
+        "w": 11.3,
+        "rgbw": 26.9,
+        "off": 0.621
+      },
+      "densities": [
+        {
+          "ledsPerM": 30,
+          "injMaxCurrent": 4
+        },
+        {
+          "ledsPerM": 60,
+          "injMaxCurrent": 4.5
+        },
+        {
+          "ledsPerM": 72,
+          "injMaxCurrent": 4.5
+        },
+        {
+          "ledsPerM": 96,
+          "injMaxCurrent": 5
+        },
+        {
+          "ledsPerM": 144,
+          "injMaxCurrent": 6
+        }
+      ],
+      "injMaxCurrent": null,
+      "look": {
+        "pcb": "white",
+        "widthMm": 10,
+        "pins": ["+12V", "DIN", "GND"],
+        "led": "5050-4",
+        "ic": false,
+        "segment": 3
+      }
+    },
+    {
+      "id": "ws2814-rgbw-12v",
+      "legacyIndex": 10,
+      "legacyName": "[11] WS2814 RGBW (12V)",
+      "name": "WS2814 RGBW",
+      "voltage": 12,
+      "channels": "rgbw",
+      "form": "strip",
+      "clockLine": false,
+      "group": null,
+      "description": {
+        "de": "RGB plus weiße LED",
+        "en": "RGB plus white LED"
+      },
+      "powerPer150": {
+        "r": 11.5,
+        "g": 11.5,
+        "b": 11.7,
+        "rgb": 32.3,
+        "w": 11.5,
+        "rgbw": 42.7,
+        "off": 1.15
+      },
+      "densities": [
+        {
+          "ledsPerM": 30,
+          "injMaxCurrent": 4
+        },
+        {
+          "ledsPerM": 60,
+          "injMaxCurrent": 4.5
+        },
+        {
+          "ledsPerM": 72,
+          "injMaxCurrent": 4.5
+        },
+        {
+          "ledsPerM": 96,
+          "injMaxCurrent": 5
+        },
+        {
+          "ledsPerM": 144,
+          "injMaxCurrent": 6
+        }
+      ],
+      "injMaxCurrent": null,
+      "look": {
+        "pcb": "white",
+        "widthMm": 10,
+        "pins": ["12V", "DI", "GND"],
+        "led": "5050-8",
+        "ic": true,
+        "segment": 3
+      }
+    },
+    {
+      "id": "ws2811-24v",
+      "legacyIndex": 11,
+      "legacyName": "[12] WS2811 (24V)",
+      "name": "WS2811",
+      "voltage": 24,
+      "channels": "rgb",
+      "form": "strip",
+      "clockLine": false,
+      "group": null,
+      "description": {
+        "de": "ein Steuerchip für mehrere LEDs",
+        "en": "one control chip for several LEDs"
+      },
+      "powerPer150": {
+        "r": 12.2,
+        "g": 12.2,
+        "b": 12.2,
+        "rgb": 32.5,
+        "w": 0,
+        "rgbw": 32.5,
+        "off": 1.7
+      },
+      "densities": [
+        {
+          "ledsPerM": 30,
+          "injMaxCurrent": 4
+        },
+        {
+          "ledsPerM": 60,
+          "injMaxCurrent": 4.5
+        },
+        {
+          "ledsPerM": 72,
+          "injMaxCurrent": 4.5
+        },
+        {
+          "ledsPerM": 84,
+          "injMaxCurrent": 4.5
+        },
+        {
+          "ledsPerM": 96,
+          "injMaxCurrent": 5
+        },
+        {
+          "ledsPerM": 144,
+          "injMaxCurrent": 6
+        }
+      ],
+      "injMaxCurrent": null,
+      "look": {
+        "pcb": "white",
+        "widthMm": 10,
+        "pins": ["+24V", "DI", "GND"],
+        "led": "5050-6",
+        "ic": true,
+        "segment": 6
+      }
+    },
+    {
+      "id": "ws2814-rgbw-24v",
+      "legacyIndex": 12,
+      "legacyName": "[13] WS2814 RGBW (24V)",
+      "name": "WS2814 RGBW",
+      "voltage": 24,
+      "channels": "rgbw",
+      "form": "strip",
+      "clockLine": false,
+      "group": null,
+      "description": {
+        "de": "RGB plus weiße LED",
+        "en": "RGB plus white LED"
+      },
+      "powerPer150": {
+        "r": 11.2,
+        "g": 11.2,
+        "b": 11,
+        "rgb": 30.5,
+        "w": 11.1,
+        "rgbw": 40.5,
+        "off": 1.36
+      },
+      "densities": [
+        {
+          "ledsPerM": 30,
+          "injMaxCurrent": 4
+        },
+        {
+          "ledsPerM": 60,
+          "injMaxCurrent": 4.5
+        },
+        {
+          "ledsPerM": 72,
+          "injMaxCurrent": 4.5
+        },
+        {
+          "ledsPerM": 84,
+          "injMaxCurrent": 4.5
+        },
+        {
+          "ledsPerM": 96,
+          "injMaxCurrent": 5
+        },
+        {
+          "ledsPerM": 144,
+          "injMaxCurrent": 6
+        }
+      ],
+      "injMaxCurrent": null,
+      "look": {
+        "pcb": "white",
+        "widthMm": 10,
+        "pins": ["24V", "DI", "GND"],
+        "led": "5050-8",
+        "ic": true,
+        "segment": 6
+      }
+    },
+    {
+      "id": "cob-rgb-12v",
+      "legacyIndex": 13,
+      "legacyName": "[14] COB-RGB WS28xx 12V, 240 each color leds/m (720 leds/m all colors), 20 logical leds/m",
+      "name": "COB RGB (WS28xx)",
+      "voltage": 12,
+      "channels": "rgb",
+      "form": "cob",
+      "clockLine": false,
+      "group": 12,
+      "description": {
+        "de": "720 LEDs/m (240 je Farbe), 20 Pixel/m",
+        "en": "720 LEDs/m (240 per colour), 20 pixels/m"
+      },
+      "powerPer150": {
+        "r": 2.9,
+        "g": 2.9,
+        "b": 2.9,
+        "rgb": 7.6,
+        "w": 0,
+        "rgbw": 7.6,
+        "off": 0.165
+      },
+      "densities": [
+        {
+          "ledsPerM": 240,
+          "injMaxCurrent": 4.5,
+          "note": {
+            "de": "720 LEDs/m gesamt, 240 je Farbe",
+            "en": "720 LEDs/m total, 240 per colour"
+          }
+        }
+      ],
+      "injMaxCurrent": null,
+      "look": {
+        "pcb": "white",
+        "widthMm": 10,
+        "pins": ["12V+", "", "DI", "GND"],
+        "led": "cob",
+        "ic": true,
+        "segment": 12
+      }
+    },
+    {
+      "id": "cob-rgb-24v",
+      "legacyIndex": 14,
+      "legacyName": "[15] COB-RGB WS28xx 24V, 240 each color leds/m (720 leds/m all colors), 20 logical leds/m",
+      "name": "COB RGB (WS28xx)",
+      "voltage": 24,
+      "channels": "rgb",
+      "form": "cob",
+      "clockLine": false,
+      "group": 12,
+      "description": {
+        "de": "720 LEDs/m (240 je Farbe), 20 Pixel/m",
+        "en": "720 LEDs/m (240 per colour), 20 pixels/m"
+      },
+      "powerPer150": {
+        "r": 5.48,
+        "g": 5.48,
+        "b": 4.82,
+        "rgb": 14.72,
+        "w": 0,
+        "rgbw": 14.72,
+        "off": 0.347
+      },
+      "densities": [
+        {
+          "ledsPerM": 240,
+          "injMaxCurrent": 4.5,
+          "note": {
+            "de": "720 LEDs/m gesamt, 240 je Farbe",
+            "en": "720 LEDs/m total, 240 per colour"
+          }
+        }
+      ],
+      "injMaxCurrent": null,
+      "look": {
+        "pcb": "white",
+        "widthMm": 10,
+        "pins": ["24V+", "", "DI", "GND"],
+        "led": "cob",
+        "ic": true,
+        "segment": 12
+      }
+    },
+    {
+      "id": "cob-rgbw-24v",
+      "legacyIndex": 15,
+      "legacyName": "[16] COB-RGBW WS2814 24V, 196 colors+w leds/m (784 leds/m total), 14 logical leds/m",
+      "name": "COB RGBW (WS2814)",
+      "voltage": 24,
+      "channels": "rgbw",
+      "form": "cob",
+      "clockLine": false,
+      "group": 14,
+      "description": {
+        "de": "784 LEDs/m (196 je Farbe + Weiß), 14 Pixel/m",
+        "en": "784 LEDs/m (196 per colour + white), 14 pixels/m"
+      },
+      "powerPer150": {
+        "r": 4.7,
+        "g": 4.9,
+        "b": 4.9,
+        "rgb": 13.4,
+        "w": 4.85,
+        "rgbw": 17.75,
+        "off": 0.477
+      },
+      "densities": [
+        {
+          "ledsPerM": 196,
+          "injMaxCurrent": 4.5,
+          "note": {
+            "de": "784 LEDs/m gesamt, 196 je Farbe",
+            "en": "784 LEDs/m total, 196 per colour"
+          }
+        }
+      ],
+      "injMaxCurrent": null,
+      "look": {
+        "pcb": "white",
+        "widthMm": 10,
+        "pins": ["24V+", "", "DI", "GND"],
+        "led": "cob",
+        "ic": true,
+        "segment": 14
+      }
+    },
+    {
+      "id": "string-ws2811-5v",
+      "legacyIndex": 16,
+      "legacyName": "[17] Wire interconnected string of 12mm LEDs with WS2811 IC (5V)",
+      "name": "Lichterkette WS2811 12 mm",
+      "voltage": 5,
+      "channels": "rgb",
+      "form": "string",
+      "clockLine": false,
+      "group": 1,
+      "description": {
+        "de": "einzelne 12-mm-LEDs an Kabel",
+        "en": "single 12 mm LEDs on a wire"
+      },
+      "powerPer150": {
+        "r": 9.1,
+        "g": 9,
+        "b": 9,
+        "rgb": 25,
+        "w": 0,
+        "rgbw": 25,
+        "off": 0.435
+      },
+      "densities": [
+        {
+          "ledsPerM": 10,
+          "injMaxCurrent": 4.5
+        }
+      ],
+      "injMaxCurrent": null
+    },
+    {
+      "id": "string-ws2811-12v",
+      "legacyIndex": 17,
+      "legacyName": "[18] Wire interconnected string of 12mm LEDs with WS2811 IC (12V)",
+      "name": "Lichterkette WS2811 12 mm",
+      "voltage": 12,
+      "channels": "rgb",
+      "form": "string",
+      "clockLine": false,
+      "group": 1,
+      "description": {
+        "de": "einzelne 12-mm-LEDs an Kabel",
+        "en": "single 12 mm LEDs on a wire"
+      },
+      "powerPer150": {
+        "r": 25.2,
+        "g": 25,
+        "b": 25,
+        "rgb": 25,
+        "w": 0,
+        "rgbw": 25,
+        "off": 0.4
+      },
+      "densities": [
+        {
+          "ledsPerM": 10,
+          "injMaxCurrent": 4.5
+        }
+      ],
+      "injMaxCurrent": null
+    },
+    {
+      "id": "neon-ws2811-5v",
+      "legacyIndex": 18,
+      "legacyName": "[19] WS2811 5V LED tube with 50 leds/m (aka flexible fabric neon strip)",
+      "name": "WS2811 Neon-Schlauch",
+      "voltage": 5,
+      "channels": "rgb",
+      "form": "neon",
+      "clockLine": false,
+      "group": null,
+      "description": {
+        "de": "flexibler Neon-Streifen, 50 LEDs/m",
+        "en": "flexible neon strip, 50 LEDs/m"
+      },
+      "powerPer150": {
+        "r": 4.9,
+        "g": 4.6,
+        "b": 4.85,
+        "rgb": 13.5,
+        "w": 0,
+        "rgbw": 13.5,
+        "off": 0.36
+      },
+      "densities": [
+        {
+          "ledsPerM": 50,
+          "injMaxCurrent": 4.5
+        }
+      ],
+      "injMaxCurrent": null
+    },
+    {
+      "id": "ws2805-rgbcct-12v",
+      "legacyIndex": 19,
+      "legacyName": "[20] WS2805 SPI RGBCCT (12V, SM5050, 3  phys. LEDs in log. group)",
+      "name": "WS2805 RGBCCT",
+      "voltage": 12,
+      "channels": "rgbcct",
+      "form": "strip",
+      "clockLine": false,
+      "group": 3,
+      "description": {
+        "de": "RGB plus Warm- und Kaltweiß, je 3 LEDs ein Pixel",
+        "en": "RGB plus warm and cold white, 3 LEDs per pixel"
+      },
+      "powerPer150": {
+        "r": 11,
+        "g": 11.4,
+        "b": 11.35,
+        "rgb": 31,
+        "w": 11.3,
+        "rgbw": 41,
+        "off": 0.81
+      },
+      "densities": [
+        {
+          "ledsPerM": 30,
+          "injMaxCurrent": 4.5
+        },
+        {
+          "ledsPerM": 60,
+          "injMaxCurrent": 4.5
+        }
+      ],
+      "injMaxCurrent": null,
+      "look": {
+        "pcb": "white",
+        "widthMm": 10,
+        "pins": ["+12V", "DIN", "BIN", "GND"],
+        "led": "5050-10",
+        "ic": true,
+        "segment": 3
+      }
+    },
+    {
+      "id": "ws2805-rgbcct-24v",
+      "legacyIndex": 20,
+      "legacyName": "[21] WS2805 SPI RGBCCT (24V, SMD5050, 6 phys. LEDs in log. group)",
+      "name": "WS2805 RGBCCT",
+      "voltage": 24,
+      "channels": "rgbcct",
+      "form": "strip",
+      "clockLine": false,
+      "group": 6,
+      "description": {
+        "de": "RGB plus Warm- und Kaltweiß, je 6 LEDs ein Pixel",
+        "en": "RGB plus warm and cold white, 6 LEDs per pixel"
+      },
+      "powerPer150": {
+        "r": 11.6,
+        "g": 11.5,
+        "b": 11.3,
+        "rgb": 31.35,
+        "w": 11.35,
+        "rgbw": 41,
+        "off": 1.14
+      },
+      "densities": [
+        {
+          "ledsPerM": 30,
+          "injMaxCurrent": 4.5
+        },
+        {
+          "ledsPerM": 60,
+          "injMaxCurrent": 4.5
+        },
+        {
+          "ledsPerM": 84,
+          "injMaxCurrent": 4.5
+        }
+      ],
+      "injMaxCurrent": null,
+      "look": {
+        "pcb": "white",
+        "widthMm": 10,
+        "pins": ["+24V", "DIN", "BIN", "GND"],
+        "led": "5050-10",
+        "ic": true,
+        "segment": 6
+      }
+    },
+    {
+      "id": "apa106-5v",
+      "legacyIndex": 21,
+      "legacyName": "[22] APA106 (5V, single LEDs, F5/F8)",
+      "name": "APA106",
+      "voltage": 5,
+      "channels": "rgb",
+      "form": "single",
+      "clockLine": false,
+      "group": 1,
+      "description": {
+        "de": "einzelne LEDs (F5/F8, bedrahtet)",
+        "en": "single LEDs (F5/F8, through-hole)"
+      },
+      "powerPer150": {
+        "r": 12.2,
+        "g": 12.2,
+        "b": 12.2,
+        "rgb": 34,
+        "w": 0,
+        "rgbw": 34,
+        "off": 0.81
+      },
+      "densities": [],
+      "injMaxCurrent": 4.5
+    },
+    {
+      "id": "sk9822-5v",
+      "legacyIndex": 22,
+      "legacyName": "[23] SK9822 RGB (5V, similar to APA102)",
+      "name": "SK9822",
+      "voltage": 5,
+      "channels": "rgb",
+      "form": "strip",
+      "clockLine": true,
+      "group": 1,
+      "description": {
+        "de": "mit Taktleitung, ähnlich APA102",
+        "en": "with clock line, similar to APA102"
+      },
+      "powerPer150": {
+        "r": 17.7,
+        "g": 18,
+        "b": 17.5,
+        "rgb": 48.5,
+        "w": 0,
+        "rgbw": 48.5,
+        "off": 0.83
+      },
+      "densities": [
+        {
+          "ledsPerM": 30,
+          "injMaxCurrent": 4.5
+        },
+        {
+          "ledsPerM": 60,
+          "injMaxCurrent": 4.5
+        },
+        {
+          "ledsPerM": 144,
+          "injMaxCurrent": 6
+        }
+      ],
+      "injMaxCurrent": null,
+      "look": {
+        "pcb": "white",
+        "widthMm": 10,
+        "pins": ["GND", "DI", "CI", "+5V"],
+        "led": "5050-6",
+        "ic": false,
+        "segment": 1
+      }
+    },
+    {
+      "id": "ws2818-12v",
+      "legacyIndex": 23,
+      "legacyName": "[24] WS2818 RGB (12V, per 3 addressable)",
+      "name": "WS2818",
+      "voltage": 12,
+      "channels": "rgb",
+      "form": "strip",
+      "clockLine": false,
+      "group": 3,
+      "description": {
+        "de": "je 3 LEDs gemeinsam adressierbar",
+        "en": "addressable in groups of 3"
+      },
+      "powerPer150": {
+        "r": 15,
+        "g": 15,
+        "b": 15,
+        "rgb": 33,
+        "w": 0,
+        "rgbw": 33,
+        "off": 5.5
+      },
+      "densities": [
+        {
+          "ledsPerM": 30,
+          "injMaxCurrent": 4.5
+        },
+        {
+          "ledsPerM": 60,
+          "injMaxCurrent": 4.5
+        },
+        {
+          "ledsPerM": 72,
+          "injMaxCurrent": 4.5
+        },
+        {
+          "ledsPerM": 96,
+          "injMaxCurrent": 5
+        }
+      ],
+      "injMaxCurrent": null,
+      "look": {
+        "pcb": "white",
+        "widthMm": 10,
+        "pins": ["12V", "DI", "BI", "GND"],
+        "led": "5050-6",
+        "ic": true,
+        "segment": 3
+      }
+    },
+    {
+      "id": "tm1814-rgbw-12v",
+      "legacyIndex": 24,
+      "legacyName": "[25] TM1814 RGBW (12V, per 3 addressable)",
+      "name": "TM1814 RGBW",
+      "voltage": 12,
+      "channels": "rgbw",
+      "form": "strip",
+      "clockLine": false,
+      "group": 3,
+      "description": {
+        "de": "je 3 LEDs gemeinsam adressierbar",
+        "en": "addressable in groups of 3"
+      },
+      "powerPer150": {
+        "r": 19.4,
+        "g": 19.4,
+        "b": 19.4,
+        "rgb": 48.3,
+        "w": 19.2,
+        "rgbw": 61.8,
+        "off": 4
+      },
+      "densities": [
+        {
+          "ledsPerM": 30,
+          "injMaxCurrent": 4.5
+        },
+        {
+          "ledsPerM": 60,
+          "injMaxCurrent": 4.5
+        },
+        {
+          "ledsPerM": 96,
+          "injMaxCurrent": 5
+        }
+      ],
+      "injMaxCurrent": null,
+      "look": {
+        "pcb": "white",
+        "widthMm": 10,
+        "pins": ["+12V", "DI", "GND"],
+        "led": "5050-8",
+        "ic": true,
+        "segment": 3
+      }
+    },
+    {
+      "id": "pixel-ws2818-12v",
+      "legacyIndex": 25,
+      "legacyName": "[26] WS2818 Pixel String IP68 (sealed LED blocks connected by wire, 3 LEDs/block)",
+      "name": "WS2818 Pixel-Kette IP68",
+      "voltage": 12,
+      "channels": "rgb",
+      "form": "pixel",
+      "clockLine": false,
+      "group": 3,
+      "description": {
+        "de": "vergossene Blöcke mit je 3 LEDs an Kabel",
+        "en": "sealed blocks of 3 LEDs on a wire"
+      },
+      "powerPer150": {
+        "r": 12.5,
+        "g": 12.5,
+        "b": 12.5,
+        "rgb": 33,
+        "w": 0,
+        "rgbw": 33,
+        "off": 1.17
+      },
+      "densities": [],
+      "injMaxCurrent": 4.5
+    },
+    {
+      "id": "fcob-rgb-5v",
+      "legacyIndex": 26,
+      "legacyName": "[27] SK6812/WS2812 RGB FCOB 5V, 240 RGB leds/m, 240 logical leds/m",
+      "name": "FCOB RGB (SK6812/WS2812)",
+      "voltage": 5,
+      "channels": "rgb",
+      "form": "cob",
+      "clockLine": false,
+      "group": 1,
+      "description": {
+        "de": "240 RGB-LEDs/m, jede einzeln adressierbar",
+        "en": "240 RGB LEDs/m, each addressable"
+      },
+      "powerPer150": {
+        "r": 5.4,
+        "g": 5,
+        "b": 5.4,
+        "rgb": 14.7,
+        "w": 0,
+        "rgbw": 14.7,
+        "off": 0.4
+      },
+      "densities": [
+        {
+          "ledsPerM": 240,
+          "injMaxCurrent": 4.5,
+          "note": {
+            "de": "240 RGB-LEDs/m",
+            "en": "240 RGB LEDs/m"
+          }
+        }
+      ],
+      "injMaxCurrent": null,
+      "look": {
+        "pcb": "white",
+        "widthMm": 10,
+        "pins": ["5V+", "", "DI", "GND"],
+        "led": "cob",
+        "ic": false,
+        "segment": 1
+      }
+    }
+  ]
+}

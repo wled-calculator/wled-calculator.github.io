@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="copyright" content="&copy; 2023 Wladislaw Waag" />
+  <title>LED power calculator: Beispiele</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-gH2yIJqKdNHPEq0n4Mqa/HGKIhSkIHeL5AyhkYV8i59U5AR6csBvApHHNl/vI1Bx" crossorigin="anonymous">
+  <style>
+	a { color: #0000EE; cursor: pointer; text-decoration: underline;}
+	img {border: 1px solid #000000;}
+  </style>
+</head>
+<body>
+<div class="container m-2 p-0">
+		<h3 style="font-weight: bold;"><span style="color:red">W</span><span style="color:orange">L</span><span style="color:darkblue">E</span><span style="color:lightpink">D</span><span style="color:mediumblue"> p</span><span style="color:brown">o</span><span style="color:hotpink">w</span><span style="color:lightcoral">e</span><span style="color:red">r</span><span style="color:seagreen"> c</span><span style="color:crimson">a</span><span style="color:darkgreen">l</span><span style="color:darkmagenta">c</span><span style="color:darkblue">u</span><span style="color:red">l</span><span style="color:darksalmon">a</span><span style="color:lightpink">t</span><span style="color:darkolivegreen">o</span><span style="color:orangered">r</span><span style="color:red">:</span><span style="color:orange"> e</span><span style="color:brown">x</span><span style="color:hotpink">a</span><span style="color:darkblue">m</span><span style="color:lightcoral">p</span><span style="color:lightpink">l</span><span style="color:red">e</span><span style="color:darksalmon">s</span></h3>
+		Here we look at some examples of how to design the power supply for a WLED-controlled addressable LED strip using <a href="https://wled-calculator.github.io">https://wled-calculator.github.io</a> We move from simple examples upwards to more complex examples.
+		<br>
+		<span style="color:red">Attention: These examples are not exhaustive and are only intended to illustrate some ideas that you can use in your setup.</span>
+</div>
+<div class="container m-2 p-0"><a href="examples_de.html"> &gt;&gt; Deutsch / German</a>
+</div>
+<div class="container m-2 p-0">
+		<h4>Content</h4>
+		<ul>
+		<li><a href="#Example1">Example 1: A simple LED strip (3 meters with 30 LEDs/meter)</a></li>
+		<li><a href="#Example2">Example 2: A 75 inch TV should have Ambilight. A total of 152 LEDs of type SK6812RGBNW</a></li>
+		<li><a href="#Example3">Example 3: 18 meter WS28xx RGB FCOB LED strip 24 V (720 LEDs/m), two PSU</a></li>
+		<li><a href="#Example4">Example 4: 2x 20 meter WS2811 LED strips for a bowling lane; EMC: avoidance of mass loops</a></li>
+		</ul>
+</div>
+<div class="container m-2 p-0">
+<hr>
+  <div class="container"  id="Example1">
+	<h5>Example 1: A simple LED strip (3 meters with 30 LEDs/meter)</h5>
+	<div class="container m-2 p-0">
+		<b><u>Problem:</u></b> You want to create a simple LED strip with a length of 3 meters and 30 LEDs/meter. The power supply should be placed near the LED strip at a distance of approx. 50 cm. The full brightness of the strip should be used. For cost reasons, you decide on a simple WS2812B 5V type LED strip.
+		<br>
+		<img src="example1_1.jpg" class="img-fluid" alt="Example1: Problem" style="width:400px;">
+		<br>
+		<b><u>Solution:</u></b> With a length of 3 meters and 30 LEDs/m, a total of 90 LEDs have to be controlled. You enter the data into the calculator and get the result:
+		<br>
+		<img src="example1_2_en.jpg" class="img-fluid" alt="Example1: Problem" style="width:800px;">
+		<br>
+		The LED power consumption is a maximum of 3.70 A. In addition, approximately 0.5 A will typically be necessary for the WLED controller. The power supply must therefore be able to deliver at least 4.2 A. Assume that you use a 10 A (50 watt) power supply, which you purchased with reserve for possible later extensions. In this case it is essential to use a fuse. The fuse suggested by the calculator has a nominal value of 5 A. The cable cross section must be at least 0.34 mm<sup>2</sup>. The calculator also says that a power feed point at the beginning of the LED strip is sufficient.
+		<br>
+		The fuse can be integrated in a separate fuse holder:
+		<br>
+		<img src="example1_3.jpg" class="img-fluid" alt="Example1: Solution 1" style="width:400px;">
+		<br>
+		Or if, for example, a controller with a fuse option is used (such as <a href="https://shop.myhome-control.de/en/ABC-WLED-controller-board-5-24V/HW10015" target="_blank">ABC !WLED Controller Board V43</a>), the fuse can be used directly in the controller.
+		<br>
+		<img src="example1_4.jpg" class="img-fluid" alt="Example1: Solution 2" style="width:400px;">
+		<br>
+		As a supplement, it shows what changes if the distance between the power supply and the LED strip is increased to 1.50 m. In results only the recommended cable cross section changes from 0.34 mm<sup>2</sup> to 1 mm<sup>2</sup>. This change is necessary to keep the voltage drop across the supply line low:
+		<br>
+		<img src="example1_5_en.jpg" class="img-fluid" alt="Example1: Solution 3" style="width:800px;">
+		<br>
+	</div>
+  </div>
+ <hr>
+  <div class="container"  id="Example2">
+		<h5>Example 2: A 75 inch TV should have Ambilight. A total of 152 LEDs of type SK6812RGBNW</h5>
+	<div class="container m-2 p-0">
+		<b><u>Problem:</u></b> You would like to equip your 75 inch TV with Ambilight (for details see, for example, <a href="https://hyperion-project.org/forum/" target="_blank">the Hyperion projekt</a>). You want to control the LEDs with WLED. For better color rendering, choose the LED type SK6812NW. Like many others, you decide for yourself that 30 LEDs/meter are sufficient. You want to place the power supply and the WLED controller under (or behind) the television (approx. 50 cm away from LEDs).
+		<br>
+		<img src="example2_1.jpg" class="img-fluid" alt="Beispiel2: Aufgabe" style="width:400px;">
+		<br>
+		<b><u>Solution:</u></b> A 75 inch TV has a side length of approx. 167cm x 94cm. With 30 LEDs/meter you can place 49 LEDs on a long side and 27 LEDs on a short side. In total there are 49*2+27*2 = 152 LEDs. You enter the data into the calculator, don't forget to select “RGB White + White” and you get the result:
+		<br>
+		<img src="example2_2_en.jpg" class="img-fluid" alt="Beispiel2: Ergebnis 1" style="width:800px;">
+		<br>
+		It is noticeable that the calculator recommends 2 power injections to enable full brightness with “RGB White+White”: at the beginning and at the end of the strip. The results regarding recommended cable cross-section and fuse protection can only be applied to the section between the power supply and the power distribution. To do the design of the power distribution, we click on “High current: calculate with power injections:”. Here we specify that from the power distribution to the LED strip at the beginning and at the end there is only a short piece of wire (20 cm):
+		<br>
+		<img src="example2_3_en.jpg" class="img-fluid" alt="Beispiel2: Ergebnis 2" style="width:800px;">
+		<br>
+		Each power injection can therefore be implemented with 0.34 mm<sup>2</sup> and must be protected with a 5 A fuse. The result is shown in the picture:
+		<br>
+		<img src="example2_4.jpg" class="img-fluid" alt="Beispiel2: Ergebnis 2" style="width:400px;">
+		<br>
+		The fuses can be integrated into the cable.
+	</div>
+  </div>
+  <hr>
+  <div class="container"  id="Example3">
+		<h5>Example 3: 18 meter WS28xx RGB FCOB LED strip 24 V (720 LEDs/m), two PSU</h5>
+	<div class="container m-2 p-0">
+		<b><u>Problem:</u></b> In a room, RGB FCOB LED strips should be used under the ceiling as ambient lighting. The room size is 5m x 4m. A WS28xx FCOB-LED with 720 LEDs/m should be used. The power supply must be placed in the room just a little above the floor, i.e. at a distance of approx. 2 m from the LED strip.
+		<br>
+		<img src="example3_1.jpg" class="img-fluid" alt="Beispiel3: Aufgabe" style="width:400px;">
+		<br>
+		<b><u>Solution:</u></b> A total of (5+4)*2 = 18 meters of LED strips must be used. For RGB FCOB strips, the specification 720 LEDs/m means that there are 240 LEDs of each color (R, G, B) per meter. Therefore, as with LED strips with individual LEDs, we count that there are 240 LEDs per meter. At 18 meters there are 18*240 = 4320 "RGB" LEDs. We enter the data into the calculator. At 24 V the voltage drop can be higher, we choose 700 mV:
+		<br>
+		<img src="example3_2_en.jpg" class="img-fluid" alt="Beispiel3: Lösung 1" style="width:800px;">
+		<br>
+		The result shows that you need a total of almost 18 A and you have to implement 3 power injections: at the beginning, at the end and in the middle. In the middle in this case means in the opposite corner of the room. If you wanted to implement the whole thing with a single power supply, the length of the power lines from the power supply to the respective injection points would be: 2m, 11m, 2m. We use this to calculate the power injections:
+		<br>
+		<img src="example3_3_en.jpg" class="img-fluid" alt="Beispiel3: Lösung 2" style="width:800px;">
+		<br>
+		It is noticeable that a very thick cable is needed for the middle injection in order to keep the voltage drop small. But it still exceeds 700mV. We therefore decide to place another power supply in the opposite corner of the room. This means that each power supply only supplies half of the LED strip, 4.5 meters in each direction:
+		<br>
+		<img src="example3_4.jpg" class="img-fluid" alt="Beispiel3: Lösung 3" style="width:400px;">
+		<br>
+		This means that each power supply supplies 9 meters of LED strip: 2160 LEDs must be entered into the calculator for each power supply:
+		<br>
+		<img src="example3_5_en.jpg" class="img-fluid" alt="Beispiel3: Lösung 4" style="width:800px;">
+		<br>
+		The cable from the power supply to the LED strip must have cross section 1.5 mm<sup>2</sup> and be protected with a 10 A fuse. The calculator suggests two power injections, once at the beginning and once at the end of the LED strip. However, our situation is different in that we supply two pieces of LED strips from one power supply, but the power consumption is the same. Therefore, you can use directly the specifications from the calculator regarding injections:
+		<br>
+		<img src="example3_6_en.jpg" class="img-fluid" alt="Beispiel3: Lösung 4" style="width:800px;">
+		<br>
+		So each power injection is implemented short, must be at least 0.34 mm<sup>2</sup> and is protected with a 5 A fuse:
+		<br>
+		<img src="example3_7.jpg" class="img-fluid" alt="Beispiel3: Lösung 4" style="width:400px;">
+		<br>
+		Four issues can be additionally discussed:
+		<ol>
+		<li>The 24 V cable on the LED strip must be cut through at the red points. This ensures that no current can flow from one power supply to the other in order to ensure their trouble-free and safe operation.</li>
+		<li>The total standby power consumption is approx. 10 watts (see calculator results). Therefore, you should use relays to save electricity and protect the environment.</li>
+		<li>The number of “equivalent” physical RGB LEDs is 4320 as calculated above. Since 24 V strips usually have 6 of them in a logical group, the number of logical LEDs is 720. These can all be controlled by a single WLED controller; in the WLED software you specify the number of LEDs as 720.</li>
+		<li>The power distribution can be done directly on each power supply, then 4 lines go up from each power supply, i.e. +24V and GND for each 4.5 m LED section (1080 LEDs). For each segment you can calculate this using the calculator as follows:</li>
+		</ol>
+		<img src="example3_8_en.jpg" class="img-fluid" alt="Beispiel3: Lösung 5" style="width:800px;">
+		<br>
+		The whole thing can then be implemented, for example, with a controller, two 24 V relay boards and 4x 5A fuses from <a href="https://shop.myhome-control.de" target="_blank">MyHome-Control</a> as follows:
+		<br>
+		<img src="example3_9.jpg" class="img-fluid" alt="Beispiel3: Lösung 6" style="width:400px;">
+		<br>One aspect, namely the negative effect of mass loops, was not covered in this example. Take a look at the next example.
+	</div>
+  <hr>
+  <div class="container"  id="Example4">
+		<h5>Example 4: 2x 20 meter WS2811 LED strips for a bowling lane; EMC: avoidance of mass loops</h5>
+	<div class="container m-2 p-0">
+		<b><u>Problem:</u></b> A bowling alley should be illuminated from both sides with an RGB LED strip. The LED strips on both sides should always light up synchronously with one another. The lane is approx. 20 m long and approx. 1 m wide. Since there is already pretty good white lighting, you decide for RGB strips without separate white LEDs. But you would like to have the option of operating the LEDS with full brightness as RGB white too.
+		<br>
+		<img src="example4_1.jpg" class="img-fluid" alt="Example4: Problem" style="width:400px;">
+		<br>
+		<b><u>Solution:</u></b> You use WS2811 RGB strips with 30 LEDs/m. This means you have 600 LEDs (=20m*30LEDs/m) per side. If you enter this information into the calculator, the current calculated is 8.13 A per side and it has to be fed in from the front and from the back:
+		<br>
+		<img src="example4_2_en.jpg" class="img-fluid" alt="Example4: Solution 1" style="width:800px;">
+		<br>
+		If the power supply is placed at the front, the length of the cable to the rear is approx. 20 meters for each side:
+		<br>
+		<img src="example4_4.jpg" class="img-fluid" alt="Example4: Solution 2" style="width:800px;">
+		<br>
+		This would require a very high cross-section of the cable (6 mm<sup>2</sup>) in order to keep the voltage drop sufficiently low:
+		<br>
+		<img src="example4_3_en.jpg" class="img-fluid" alt="Example4: Solution 3" style="width:800px;">
+		<br>
+		An alternative would be to consider a second power supply, which could be placed at the back and would supply the second half of both LED strips directly from there. To do this, you would separate the 12V in the middle of both strips (for safety reasons, so that both power supplies are decoupled):
+		<br>
+		<img src="example4_5.jpg" class="img-fluid" alt="Example4: Solution 4" style="width:800px;">
+		<br>
+		However, there is still a potential problem to consider: there is a continuous GND connection that basically covers the entire area of the bowling alley. This creates a so-called ground loop, i.e. a low-resistance, large-area loop formed by the ground connection. Such ground loops are problematic from an EMC perspective because they easily introduce interference into the circuit. This can lead to malfunctions in the LEDs. On the other hand, a continuous ground connection of all components is necessary for operation. The problem can be solved, for example, by using a separate power supply for each side at the rear end:
+		<br>
+		<img src="example4_6.jpg" class="img-fluid" alt="Example4: Solution 5" style="width:800px;">
+		<br>
+		This means that all relevant GND connections remain present, but no ground loop is formed.
+		<br>Now all cables can be dimensioned. The first power supply at the front (PSU1) supplies two strip halves with 300 LEDs each. The second and third power supplies (PSU2 and PSU3) also power 300 LEDs each. So we calculate the necessary cable and fuse for each half of the strip (300 LEDs each):
+		<br>
+		<img src="example4_7_en.jpg" class="img-fluid" alt="Example4: Solution 6" style="width:800px;">
+		<br>
+		A 0.34 mm<sup>2</sup> cable with a 5 A fuse is sufficient. However, the wire section between PSU1 and the power distribution to both LED strips must be dimensioned larger. With a 10 A power supply, the cross section is well dimensioned at 1.5 mm<sup>2</sup> and is typically well protected by the overload protection of the power supply. For more safety or if PSU can deliver more than 10 A current, a fuse can be used here.
+		<br>For completeness, it can also be added that the data line of the two strips can be connected to a single data output of the WLED controller, as both strips should always work synchronously.
+		<br>The next picture shows an example of an implementation with a <a href="https://shop.myhome-control.de/ABC-WLED-Controller-Board-5-24V/HW10015" target="_blank">ABC! WLED Controller (5-24V)</a> and a <a href="https://shop.myhome-control.de/Sicherungsboard-fuer-WLED-Controller/HW10010" target="_blank">fuse board</a> shown:
+		<br>
+		<img src="example4_8.jpg" class="img-fluid" alt="Example4: Lösung 7" style="width:800px;">
+		<br>
+	</div>
+  </div>
+  </div>
+</div>
+<div class="container m-2 p-0">
+<h5 id="L14" style="font-weight: bold;">Nützliche Informationen:</h5>
+        <ul>
+          <li><span id="L14a">WLED Wiki:</span> <a href="https://kno.wled.ge">https://kno.wled.ge</a></li>
+	      <li><span id="L14f">WLED FAQ: <a href="https://wled-faq.github.io">https://wled-faq.github.io</a></span></li>
+          <li><span id="L14b">DIY WLED boards:</span> <a href="https://github.com/wladwnt/wled">Github</a></li>
+          <li><span id="L14c">Professional WLED controllers: <a href="https://wled.shop">WLED Shop</a></span></li>
+          <li><span id="L14d">WEB-based WLED software installer:</span> <a href="https://wled-install.github.io">WLED-INSTALL</a></li>
+        </ul>
+</div>
+<div class="container m-2 p-0">
+	<div class="accordion accordion-flush" id="accordionBottom">
+		<div class="accordion-item">
+			<h2 class="accordion-header" id="headingImprint">
+			  <button class="accordion-button collapsed" style="padding-left:0;" type="button" data-bs-toggle="collapse" data-bs-target="#collapseImprint" aria-expanded="true" aria-controls="collapseOne">
+				<span id="L18" style="color:blue;text-decoration: underline;">Legal notice</span>
+			  </button>
+			</h2>
+			<div id="collapseImprint" class="accordion-collapse collapse" aria-labelledby="headingImprint" data-bs-parent="#accordionBottom">
+			  <div class="accordion-body">
+				<div id="imprint"><br><h3>Legal notice</h3>Information according to § 5 TMG:<br>Responsible: Wladislaw Waag<br>Address: Wasserburger Landstr. 29, 81825 Munich, Germany<br>Contact: +49 176 47 11 5206, info@myhome-control.de<br><br>EU dispute settlement: The European Commission provides a platform for online dispute resolution (ODR): <a href='https://ec.europa.eu/consumers/odr/' target='_blank'>https://ec.europa.eu/consumers/odr/</a>.<br><br>Consumer dispute settlement / universal arbitration board: We are neither willing nor obliged to participate in dispute settlement proceedings before a consumer arbitration board.</div>
+			  </div>
+			</div>
+		</div>
+		
+		<div class="accordion-item">
+			<h2 class="accordion-header" id="headingPrivacy">
+			  <button class="accordion-button collapsed" style="padding-left:0;" type="button" data-bs-toggle="collapse" data-bs-target="#collapsePrivacy" aria-expanded="true" aria-controls="collapseOne">
+				<span id="L19" style="color:blue;text-decoration: underline;">Data privacy</span>
+			  </button>
+			</h2>
+			<div id="collapsePrivacy" class="accordion-collapse collapse" aria-labelledby="headingPrivacy" data-bs-parent="#accordionBottom">
+			  <div class="accordion-body">
+				<div id="dataprivacy"><br><h3>Data privacy</h3>The operator of this website (https://wled-calculator.github.io) does not collect and process any personal data of the users of this website. However, this page is hosted and operated as part of 'Github Pages'. It is possible and probable that Github collects and processes personal data, which then also affects visitors of the wled-calculator.github.io web page. But I have no influence on it. Please read the Github privacy statement: <a href='https://docs.github.com/en/github/site-policy/github-privacy-statement' target='_blank'>https://docs.github.com/en/github/site-policy/github-privacy-statement</a><br><br>Our website contains links to external websites over which we have no control. We cannot accept any liability for this third-party content. The respective provider or operator of the pages is always responsible for the content of the linked pages. The linked pages were checked for possible legal violations at the time of linking. Illegal content was not recognizable at that time. If we become aware of any legal violations, we will remove the relevant link immediately.</div>
+			  </div>
+			</div>
+		</div>
+	  </div>
+	</div>  
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-A3rJD856KowSb7dwlZdYEkO39Gagi7vIsF0jrRAoQmDKKtQBHUuLZ9AsSv4jD4Xa" crossorigin="anonymous"></script>
+</body>
+</html>

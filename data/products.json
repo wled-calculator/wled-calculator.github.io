@@ -1,0 +1,50 @@
+{
+  "_comment": "Product hints below the result (CAL-30). Shown only when the condition fits the calculation, at most 2 at a time, in this order. Facts only from the shop pages (docs/faq-recherche/04-shop-verweise.md). Set enabled to false to hide a hint.",
+  "label": { "de": "Passendes Zubehör aus dem MyHome-Control Shop", "en": "Matching parts from the MyHome-Control shop" },
+  "products": [
+    {
+      "id": "fuse-board",
+      "enabled": true,
+      "url": "https://shop.myhome-control.de/Sicherungsboard-fuer-WLED-Controller/HW10010",
+      "name": { "de": "Sicherungsboard für WLED Controller", "en": "Fuse board for WLED controllers" },
+      "text": {
+        "de": "Verteilt den Strom auf mehrere Einspeisungen, jede mit eigener Sicherung (bis 9 A je Pfad).",
+        "en": "Distributes the current to several injection points, each with its own fuse (up to 9 A per path)."
+      },
+      "when": { "injectionsMin": 2, "injectionFuseMax": 10, "injectionCurrentMax": 9 }
+    },
+    {
+      "id": "controller-v43",
+      "enabled": true,
+      "url": "https://shop.myhome-control.de/ABC-WLED-Controller-5-24-V",
+      "name": { "de": "ABC! WLED Controller (5–24 V)", "en": "ABC! WLED controller (5–24 V)" },
+      "text": {
+        "de": "Fertiger Controller mit Sicherung im Leistungspfad und Pegelwandler, Leistungspfad bis 13 A.",
+        "en": "Ready-made controller with a fuse in the power path and a level shifter, power path up to 13 A."
+      },
+      "when": { "supplyOk": true, "currentMax": 13 }
+    },
+    {
+      "id": "switch-board",
+      "enabled": true,
+      "url": "https://shop.myhome-control.de/ABC-WLED-Switch-Board/HW10021",
+      "name": { "de": "ABC! WLED Switch Board", "en": "ABC! WLED Switch Board" },
+      "text": {
+        "de": "Schaltet die LED-Versorgung im Aus-Zustand ab und spart so den Standby-Verbrauch (5–24 V, Eingang bis 20 A).",
+        "en": "Switches off the LED supply while the LEDs are off and saves the standby power (5–24 V, input up to 20 A)."
+      },
+      "when": { "standbyMinW": 1, "currentMax": 20 }
+    },
+    {
+      "id": "fuses",
+      "enabled": true,
+      "url": "https://shop.myhome-control.de/miniOTO-Sicherungen/ZB10004",
+      "name": { "de": "miniOTO KFZ-Flachsicherungen", "en": "miniOTO automotive blade fuses" },
+      "text": {
+        "de": "Markensicherungen nach ISO 8820-3 (4–15 A, 32 V), passend für Controller, Relais- und Sicherungsboards.",
+        "en": "Brand fuses to ISO 8820-3 (4–15 A, 32 V), fit controllers, relay and fuse boards."
+      },
+      "when": { "fuseMin": 4, "fuseMax": 15 }
+    }
+  ]
+}

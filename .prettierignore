@@ -1,0 +1,11 @@
+dist
+node_modules
+package-lock.json
+test-results
+playwright-report
+index.html
+examples_*.html
+.lighthouseci
+tests/fixtures/legacy
+.lighthouseci-mobile
+public/google*.html
