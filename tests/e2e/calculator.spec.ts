@@ -151,3 +151,35 @@ test('compact view (CAL-33): switch, pick a type by keyboard, link and reload ke
   await page.goto('/?lang=de');
   await expect(page.getByRole('button', { name: 'Geführt' })).toHaveAttribute('aria-pressed', 'true');
 });
+
+// states with warnings and errors, in both themes: texts must stay readable (TODO 107)
+const TOO_MUCH = 'led=ws2812b-5v&m=100&d=60&c=rgb&w=3000&std=eu';
+const LONG_WIRES = `${INJ}&inj=5000.5000.5000.5000`;
+const STATES: Record<string, { query: string; step?: string }> = {
+  'no injection needed': { query: 'led=ws2812b-5v&m=1&d=60&c=rgb&w=50&std=eu' },
+  'type step': { query: INJ, step: 'type' },
+  'amount step': { query: INJ, step: 'amount' },
+  'color step': { query: INJ, step: 'color' },
+  'supply step': { query: INJ, step: 'supply' },
+  'injection wires too long': { query: LONG_WIRES, step: 'injections' },
+  'injection wires too long, compact': { query: `${LONG_WIRES}&view=compact` },
+  'supply not possible': { query: TOO_MUCH },
+  'supply not possible, compact': { query: `${TOO_MUCH}&view=compact` },
+};
+for (const theme of ['light', 'dark'] as const) {
+  for (const [name, { query, step }] of Object.entries(STATES)) {
+    test(`readable ${theme}: ${name}`, async ({ page }, info) => {
+      await page.addInitScript((t) => localStorage.setItem('wled-theme', t), theme);
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.goto(`/?${query}&lang=de`);
+      await expect(page.locator('html')).toHaveAttribute('data-bs-theme', theme);
+      await expect(page.locator('#results')).toBeVisible();
+      if (step) await page.locator(`[data-step="${step}"]`).click();
+      await page.evaluate(() => document.querySelectorAll('main details').forEach((d) => d.setAttribute('open', '')));
+      if (/wires|not possible/.test(name)) await expect(page.locator('.text-danger').first()).toBeVisible();
+      await page.mouse.move(0, 0); // hover colours would hide a problem
+      await page.screenshot({ fullPage: true, path: info.outputPath('page.png') });
+      await axe(page);
+    });
+  }
+}
