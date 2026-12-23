@@ -130,6 +130,15 @@
   stroke-width: 2.5;
   fill: none;
 }
+// lighter red on the dark page and the dark distribution box (at least 3:1, TODO 109)
+[data-bs-theme='dark'] {
+  .wled-d-pos {
+    stroke: #ec6a5c;
+  }
+  .wled-d-node-pos {
+    fill: #ec6a5c;
+  }
+}
 .wled-d-badline {
   stroke-dasharray: 6 4;
 }
@@ -253,13 +262,61 @@
   .wled-bar,
   .wled-notes,
   nav,
-  .wled-step,
+  .wled-step:not(.wled-step-print),
   .wled-hints {
     display: none !important;
   }
   .wled-results {
     border: 0;
     padding: 0;
+  }
+  // use the whole paper, without the space for the result bar of small screens
+  main.container:not(.wled-examples) {
+    max-width: none;
+    padding-bottom: 0 !important;
+  }
+  // a flex row moves to the next page as a whole and leaves the first one empty (TODO 111)
+  main > .row {
+    display: block;
+  }
+  .wled-diagram,
+  .wled-c-sketch,
+  .wled-c-inj tr,
+  .wled-step-print .col-md-6,
+  .wled-results .row > *,
+  .wled-results .alert {
+    break-inside: avoid;
+  }
+  // injection plan (TODO 113): two cards side by side, results below
+  .wled-step-print {
+    margin-bottom: 1.5rem;
+    .col-md-6 {
+      width: 50%;
+    }
+    // browsers break nested grids badly: the cards of the next page would overlap the text below
+    section {
+      display: block !important;
+      > * + * {
+        margin-top: 1rem;
+      }
+    }
+    .card {
+      height: auto !important;
+    }
+  }
+  // wide sketches shrink to the paper instead of being cut off; in landscape they leave room for the plan
+  .wled-diagram svg {
+    min-width: 0 !important;
+    @media (orientation: landscape) {
+      max-height: 250px;
+    }
+  }
+  main h2 {
+    break-after: avoid;
+  }
+  // the warning below an injection stays with its row
+  .wled-c-inj tr:has(> td[colspan]) {
+    break-before: avoid;
   }
   .col-lg-5,
   .col-lg-7 {
@@ -323,6 +380,11 @@
   &[aria-expanded='true'] {
     background: var(--bs-secondary-color);
     color: var(--bs-body-bg);
+    // outlined on paper, the background is not printed (TODO 112)
+    @media print {
+      background: none;
+      color: var(--bs-secondary-color);
+    }
   }
 }
 .wled-c-status {

@@ -25,7 +25,7 @@ export function Status({ r, onPlanInjections }: { r: CalcResult; onPlanInjection
   const lang = i18n.language as Lang;
   if (r.leds <= 0) return null;
   const plan = onPlanInjections && (
-    <button type="button" className="btn btn-sm btn-primary mt-2" onClick={onPlanInjections} data-testid="plan-injections">
+    <button type="button" className="btn btn-sm btn-primary mt-2 d-print-none" onClick={onPlanInjections} data-testid="plan-injections">
       {t('results.planInjections', { count: r.injectionCount })}
     </button>
   );

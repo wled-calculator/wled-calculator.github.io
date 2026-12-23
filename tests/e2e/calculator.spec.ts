@@ -232,3 +232,89 @@ for (const [view, path] of Object.entries(PRINTED)) {
     expect(await printed('dark')).toEqual(light);
   });
 }
+
+test('print: the guided result starts below the title and uses the whole paper (TODO 111)', async ({ page }) => {
+  await page.goto(`/?${INJ}&lang=de`);
+  await expect(page.locator('#results .wled-diagram svg')).toBeVisible();
+  await page.emulateMedia({ media: 'print' });
+  // no page count: it would depend on the fonts of the machine
+  await expect(page.locator('main > .row')).toHaveCSS('display', 'block'); // a flex row leaves page 1 empty
+  await expect(page.locator('main')).toHaveCSS('max-width', 'none');
+  await expect(page.locator('main')).toHaveCSS('padding-bottom', '0px');
+  await expect(page.getByTestId('plan-injections')).toBeHidden();
+  const gap = await page.evaluate(() => {
+    const top = document.querySelector('#results')!.getBoundingClientRect().top;
+    return top - document.querySelector('main > p')!.getBoundingClientRect().bottom;
+  });
+  expect(gap).toBeLessThan(60);
+});
+
+test('print: the injection step prints its sketch, the plan and the result (TODO 113)', async ({ page }) => {
+  await page.goto(`/?${INJ}&lang=de`);
+  await page.locator('[data-step="injections"]').click();
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.locator('main .wled-diagram svg').filter({ visible: true })).toHaveCount(1);
+  for (const n of [1, 2, 3, 4]) await expect(page.getByTestId(`inj-${n}`)).toBeVisible();
+  await expect(page.locator('#results')).toBeVisible();
+  await expect(page.locator('main .form-switch')).toBeHidden();
+  // layout that keeps cards from overlapping at page breaks, two cards side by side on A4
+  await expect(page.locator('.wled-step-print section')).toHaveCSS('display', 'block');
+  await page.setViewportSize({ width: 718, height: 1000 });
+  const top = async (n: number) => (await page.getByTestId(`inj-${n}`).boundingBox())!.y;
+  expect(await top(2)).toBeCloseTo(await top(1), 0);
+  // the other steps are only inputs and stay off the paper
+  await page.emulateMedia({ media: 'screen' });
+  await page.locator('[data-step="supply"]').click();
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.locator('.wled-step')).toBeHidden();
+  await expect(page.locator('main .wled-diagram svg').filter({ visible: true })).toHaveCount(1);
+});
+
+test('print: a wide sketch fits on the paper, impossible plans are not printed (TODO 113)', async ({ page }) => {
+  await page.goto('/?led=ws2812b-5v&m=40&d=60&c=rgb&w=150&std=eu&lang=de');
+  await page.locator('[data-step="injections"]').click();
+  await expect(page.getByTestId('inj-12')).toBeVisible();
+  await page.setViewportSize({ width: 718, height: 1000 }); // A4 with 10 mm margins
+  await page.emulateMedia({ media: 'print' });
+  const cut = await page.locator('main .wled-diagram-scroll').evaluate((el) => el.scrollWidth - el.clientWidth);
+  expect(cut).toBeLessThanOrEqual(0);
+
+  await page.emulateMedia({ media: 'screen' });
+  await page.goto(`/?${TOO_MUCH}&lang=de`);
+  await page.locator('[data-step="injections"]').click();
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.locator('.wled-step')).toBeHidden();
+  await expect(page.locator('main .wled-diagram svg').filter({ visible: true })).toHaveCount(1);
+});
+
+test('print: an opened "i" keeps its letter without background (TODO 112)', async ({ page }) => {
+  await page.goto(`/?${INJ}&lang=de&view=compact`);
+  const info = page.locator('.wled-info').first();
+  await info.click();
+  await expect(info).toHaveAttribute('aria-expanded', 'true');
+  await page.emulateMedia({ media: 'print' });
+  await expect(info).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  await expect(info).not.toHaveCSS('color', 'rgb(255, 255, 255)');
+});
+
+test('sketch: the plus wire is readable in dark mode, at least 3:1 (TODO 109)', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('wled-theme', 'dark'));
+  await page.goto(`/?${INJ}&lang=de`);
+  await expect(page.locator('#results .wled-d-pos').first()).toBeAttached();
+  const ratios = await page.evaluate(() => {
+    const lum = (rgb: string) => {
+      const [r, g, b] = rgb
+        .match(/\d+/g)!
+        .slice(0, 3)
+        .map((x) => Number(x) / 255)
+        .map((x) => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4));
+      return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+    };
+    const css = (sel: string) => getComputedStyle(document.querySelector(sel)!);
+    const wire = lum(css('#results .wled-d-pos').stroke);
+    const node = lum(css('#results .wled-d-node-pos').fill);
+    const grounds = [css('body').backgroundColor, css('#results .wled-d-dist').fill].map(lum);
+    return [wire, node].flatMap((c) => grounds.map((g) => (Math.max(c, g) + 0.05) / (Math.min(c, g) + 0.05)));
+  });
+  expect(Math.min(...ratios)).toBeGreaterThanOrEqual(3);
+});

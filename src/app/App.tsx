@@ -108,7 +108,8 @@ export function App() {
                   );
                 })}
               </nav>
-              <div className="wled-step">
+              {/* the injection plan with its sketch belongs on paper too, the other steps are only inputs (CAL-07) */}
+              <div className={`wled-step${step === 'injections' && r.injectionPlanning ? ' wled-step-print' : ''}`}>
                 {step === 'type' && (
                   <TypeStep
                     selected={s.led}

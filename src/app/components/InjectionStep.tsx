@@ -39,7 +39,7 @@ export function InjectionStep({ s, set, r }: StepProps) {
             {t('inj.intro', { count })}{' '}
             <span className="text-body-secondary">{t(`results.where.${whereKey(count, s.noEndInjection)}`)}</span>
           </p>
-          <div className="form-check form-switch">
+          <div className="form-check form-switch d-print-none">
             <input
               className="form-check-input"
               type="checkbox"
@@ -54,7 +54,7 @@ export function InjectionStep({ s, set, r }: StepProps) {
             <div className="form-text">{t('inj.noEndHelp')}</div>
           </div>
           <Diagram r={r} color={s.color} noEnd={s.noEndInjection} />
-          <p className="small text-body-secondary mb-0">{t('inj.lengthHelp')}</p>
+          <p className="small text-body-secondary mb-0 d-print-none">{t('inj.lengthHelp')}</p>
           <div className="row g-2">
             {r.injections.map((inj) => (
               <div className="col-12 col-md-6" key={inj.n}>
