@@ -229,6 +229,25 @@
 }
 
 @media print {
+  // the switch to the light theme for printing (printTheme.ts) must not be caught halfway
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+  // backgrounds are not printed: buttons as outlines with dark text, also focused or pressed
+  .btn {
+    --bs-btn-hover-color: var(--bs-btn-color);
+    --bs-btn-hover-bg: transparent;
+    --bs-btn-active-color: var(--bs-btn-color);
+    --bs-btn-active-bg: transparent;
+  }
+  .btn-primary {
+    --bs-btn-color: var(--bs-primary);
+    --bs-btn-bg: transparent;
+    --bs-btn-border-width: 2px;
+    font-weight: 700;
+  }
   .wled-header,
   .wled-footer,
   .wled-bar,

@@ -183,3 +183,52 @@ for (const theme of ['light', 'dark'] as const) {
     });
   }
 }
+
+// Paper is white and browsers print without backgrounds: the dark mode must print like the light one (TODO 108)
+const PRINTED = {
+  guided: `/?${LONG_WIRES}&lang=de`,
+  compact: `/?${LONG_WIRES}&lang=de&view=compact`,
+  examples: '/examples_de.html',
+};
+for (const [view, path] of Object.entries(PRINTED)) {
+  test(`print from dark mode uses the light colours (CAL-07): ${view}`, async ({ page }) => {
+    // page.pdf() really prints: the browser fires beforeprint/afterprint itself, colours are read in between
+    const printed = async (theme: string) => {
+      await page.goto(path);
+      await page.evaluate((t) => localStorage.setItem('wled-theme', t), theme);
+      await page.reload();
+      await expect(page.locator('html')).toHaveAttribute('data-bs-theme', theme);
+      await expect(page.locator('main h1').first()).toBeVisible();
+      await page.evaluate(() => {
+        const w = window as unknown as { printed?: { all: string[]; white: string[] } };
+        matchMedia('print').addEventListener('change', (e) => {
+          if (!e.matches) return;
+          const shown = [...document.querySelectorAll<HTMLElement>('body, main, main *')].filter((el) => el.getClientRects().length);
+          w.printed = {
+            all: shown.map((el) => {
+              const c = getComputedStyle(el);
+              return [el.tagName, c.color, c.fill, c.stroke, c.borderTopColor].join(' ');
+            }),
+            white: shown
+              .filter((el) => el instanceof HTMLElement && getComputedStyle(el).color === 'rgb(255, 255, 255)')
+              .filter((el) => [...el.childNodes].some((n) => n.nodeType === Node.TEXT_NODE && n.textContent?.trim()))
+              .map((el) => el.outerHTML.slice(0, 120)),
+          };
+        });
+      });
+      // a focused filled button must not lose its text either
+      const button = page.locator('main .btn-primary:visible').first();
+      await page.keyboard.press('Tab');
+      await button.focus();
+      await expect(button).toBeFocused();
+      await page.pdf();
+      const result = await page.evaluate(() => (window as unknown as { printed?: { all: string[]; white: string[] } }).printed);
+      await expect(page.locator('html')).toHaveAttribute('data-bs-theme', theme);
+      expect(result?.white).toEqual([]);
+      return result!.all;
+    };
+    const light = await printed('light');
+    expect(light.length).toBeGreaterThan(20);
+    expect(await printed('dark')).toEqual(light);
+  });
+}
